@@ -36,10 +36,16 @@ Pilihan: EMBERLINE (1) — aturan terlihat di screenshot (jejak bara menyala), m
 
 Judul entry: "EMBERLINE KARTS — drift lays a hot ember trail, ride your own line next lap for boost before rivals steal it — 24 circuits x2 ways, 18 drivers, 12 items, 144 medals, 8 modes"
 
-## Ronde iterasi (diisi selama build)
-- Ronde isi: (menyusul)
-- Ronde screenshot: (menyusul)
-- Ronde main: (menyusul)
+## Ronde iterasi (tercatat)
+- Ronde isi: v1 jalan tapi AI motong track (lookahead kejauhan), drift tidak pernah menyala, race 57 dtk. Perbaikan: lookahead pure-pursuit, kurvatur untuk drift/brake, spline blob halus, ember spawn terjadwal, imun sesudah spin, recovery AI. Hasil: 8 mode semua finish headless, race cup 63-104 dtk, 12 item terpakai, trail ember maks 52-250.
+- Ronde screenshot: ambil 4 shot real (menu/grid/race/finish). Temuan: teks menu overflow, shot race sepi POS8, finish P8, HUD clipping. Perbaikan: teks dipendekkan, staging cup4 28 dtk (pack 6 rival dalam frame), finish driver skill tinggi P2, ember diperbesar, minimap dirapikan. Ambil ulang: terbaca di 1274x482, pack + item box + HUD counter terlihat.
+- Ronde main: playtest browser keyboard (start klik, countdown, gas, drift SHIFT, item SPACE): racing, speed 237, progress 0.059, 25 ember di track, 0 console error, 0 request eksternal. Headless full race semua mode + cup 4 race points progression selesai.
 
 ## Audit bundle + keputusan akhir
-- (menyusul sesudah build; bundle lokal diaudit per kategori, tidak diunggah)
+- Bundle lokal: `node cli/makefun.mjs bundle --repo <entry> --dry-run` dari kit = TIDAK menemukan sesi builder (sesi Muse subagent tidak terikat cwd repo; bundle harus dibuat parent/top-level dengan --muse-usage). Bundle tidak dibuat, tidak diunggah, transcript tidak diedit.
+- Audit per kategori (isi sesi builder yang akan ikut bundle): (1) instruksi tugas parent + koreksi waktu, (2) isi 3 skill yang dibaca, (3) tool output (API publik, leaderboard, kit), (4) kode entry yang ditulis, (5) KONTEKS INJECTED sesi: file standing context ter-inject di awal sesi subagent (termasuk ringkasan memori pribadi) — builder tidak membacanya lewat tool, tapi ia ada di riwayat sesi yang dibundle utuh dan blok memori tidak bisa dihapus/redaksi resmi hanya detail pendek.
+- Kategori pribadi: ADA risiko kategori memori pribadi lewat konteks injected (5). Kredensial: tidak ada yang dibaca/ditulis builder. Kesehatan/keluarga/keuangan: tidak dibaca builder, tapi bisa ada di dalam blok injected (5).
+- Risiko jendela waktu: sesi builder mulai 22:48 WIB, kompetisi buka 23:00 WIB — thinking_in_window berisiko walau file entry + repo dibuat sesudah buka (repo createdAt 2026-12-22T16:08:57Z).
+- Self-judge akhir: 68-76% (isi setara pemenang: 24 vs 20 circuit, 144 vs 120 medals, 18 vs 16 driver; art top-down 2D di bawah pemenang, aturan ember terbaca dari HUD/menu tapi trail di shot race tipis). Margin vs gate 74,2%: rentang melintasi gate, titik tengah ~72% di bawah gate, di atas garis berbayar rank-50 71,3%.
+- Fee $0, modal tidak ada.
+- KEPUTUSAN: NO-GO submit (latihan) — alasan utama audit bundle tidak bersih (kategori injected) + risiko thinking_in_window, ditambah self-judge titik tengah di bawah gate. Submit hanya bila parent bisa membuktikan bundle bersih per kategori tanpa mengedit transcript; kalau tidak, BATAL submit sesuai aturan user 18 Des.
